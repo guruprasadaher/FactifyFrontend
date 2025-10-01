@@ -10,3 +10,23 @@
 export interface DemoResponse {
   message: string;
 }
+
+/**
+ * User interface for user data
+ */
+export interface User {
+  _id?: string;
+  id?: string;
+  name: string;
+  email: string;
+  avatar?: string;
+  role?: 'user' | 'admin';
+  emailVerified?: boolean;
+  preferences?: {
+    emailNotifications?: boolean;
+    marketingEmails?: boolean;
+  };
+  createdAt?: string;
+  updatedAt?: string;
+  googleId?: string;
+}
