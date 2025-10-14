@@ -24,6 +24,8 @@ import CreateBlogPost from "./pages/CreateBlogPost";
 import Profile from "./pages/Profile";
 import ActivityLog from "./pages/ActivityLog";
 import NotFound from "./pages/NotFound";
+import DeepfakeDetect from "./pages/DeepfakeDetect";
+import FactifyComplete from "./pages/FactifyComplete";
 
 const queryClient = new QueryClient();
 
@@ -56,10 +58,10 @@ const App = () => (
                 </ProtectedRoute>
               </Layout>
             } />
-            <Route path="/detect" element={
+            <Route path="/analysis" element={
               <Layout>
                 <ProtectedRoute>
-                  <DetectionPage />
+                  <FactifyComplete />
                 </ProtectedRoute>
               </Layout>
             } />

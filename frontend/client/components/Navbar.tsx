@@ -23,7 +23,7 @@ export default function Navbar() {
 
   const navLinks = [
     { path: '/', label: 'Home' },
-    { path: '/detect', label: 'Detect' },
+    { path: '/analysis', label: 'Analysis' },
     { path: '/blog', label: 'Community' },
     { path: '/about', label: 'About' },
     { path: '/faqs', label: 'FAQs' },

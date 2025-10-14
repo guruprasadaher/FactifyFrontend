@@ -305,6 +305,59 @@ export const serveDocument: RequestHandler = (req, res) => {
 };
 
 /**
+ * Serve heatmap files (Grad-CAM visualizations)
+ * GET /api/files/heatmap/:filename
+ */
+export const serveHeatmap: RequestHandler = (req, res) => {
+  const { filename } = req.params;
+  const heatmapPath = path.join(process.cwd(), 'server', 'uploads', 'heatmaps', filename);
+
+  // Security check
+  if (filename.includes('..') || filename.includes('/') || filename.includes('\\')) {
+    return res.status(400).json({ error: "Invalid filename" });
+  }
+
+  const fileInfo = getFileInfo(heatmapPath);
+  if (!fileInfo.exists) {
+    return res.status(404).json({ error: "Heatmap not found" });
+  }
+
+  // Set appropriate headers for image
+  const extension = path.extname(filename).toLowerCase();
+  let contentType = 'image/png'; // Default to PNG
+  
+  switch (extension) {
+    case '.png':
+      contentType = 'image/png';
+      break;
+    case '.jpg':
+    case '.jpeg':
+      contentType = 'image/jpeg';
+      break;
+    case '.gif':
+      contentType = 'image/gif';
+      break;
+    case '.webp':
+      contentType = 'image/webp';
+      break;
+  }
+
+  res.setHeader('Content-Type', contentType);
+  res.setHeader('Cache-Control', 'public, max-age=3600'); // Cache for 1 hour
+  res.setHeader('Content-Length', fileInfo.size);
+  
+  const fileStream = fs.createReadStream(heatmapPath);
+  fileStream.pipe(res);
+
+  fileStream.on('error', (error) => {
+    console.error(`❌ Error serving heatmap ${filename}:`, error);
+    if (!res.headersSent) {
+      res.status(500).json({ error: "Error serving heatmap" });
+    }
+  });
+};
+
+/**
  * Get file information
  * GET /api/files/info/:type/:filename
  */

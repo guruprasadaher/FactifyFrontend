@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
 interface User {
+  _id?: string;
   id: string;
   name: string;
   email: string;
@@ -71,6 +72,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       
       // Map backend user data to frontend User interface
       const userData: User = {
+        _id: result.user._id,
         id: result.user._id, // Use MongoDB _id
         name: result.user.name,
         email: result.user.email,
@@ -108,6 +110,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       
       // Map backend user data to frontend User interface
       const userData: User = {
+        _id: result.user._id,
         id: result.user._id, // Use MongoDB _id
         name: result.user.name,
         email: result.user.email,

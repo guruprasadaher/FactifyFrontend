@@ -35,9 +35,9 @@ export default function Index() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="px-8">
-              <Link to="/detect">
+              <Link to="/analysis">
                 <Shield className="mr-2 h-5 w-5" />
-                Start Scanning Now
+                Start Analysis Now
               </Link>
             </Button>
             <Button variant="outline" size="lg" asChild className="px-8">
@@ -115,6 +115,110 @@ export default function Index() {
                 </p>
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Factify Complete Showcase Section */}
+      <section className="px-4 py-20 bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 dark:from-blue-950/20 dark:via-purple-950/20 dark:to-pink-950/20">
+        <div className="container mx-auto">
+          <div className="text-center mb-16">
+            <Badge variant="outline" className="mb-4 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white border-0">
+              🔥 New Feature
+            </Badge>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+              Advanced <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">AI Analysis</span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
+              Experience our most advanced deepfake detection system with AI explainability, 
+              Grad-CAM heatmaps, and comprehensive analysis for both images and videos.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Brain className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold mb-2">Advanced AI Explainability</h3>
+                  <p className="text-muted-foreground">
+                    Get detailed explanations of why content was flagged as fake or authentic, 
+                    with confidence scores and reasoning.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Zap className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold mb-2">Grad-CAM Heatmaps</h3>
+                  <p className="text-muted-foreground">
+                    Visual heatmaps show exactly where the AI detected suspicious patterns, 
+                    making results transparent and trustworthy.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-pink-600 to-red-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Eye className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold mb-2">Comprehensive Analysis</h3>
+                  <p className="text-muted-foreground">
+                    Analyze both images and videos with frame-by-frame detection, 
+                    temporal consistency checks, and detailed statistics.
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-4">
+                <Button asChild size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+                  <Link to="/analysis">
+                    <Zap className="mr-2 h-5 w-5" />
+                    Try Advanced Analysis
+                  </Link>
+                </Button>
+              </div>
+            </div>
+
+            <div className="relative">
+              <Card className="p-6 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-2 border-gradient-to-r from-blue-200 to-purple-200">
+                <CardHeader className="pb-4">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                      <Eye className="w-4 h-4 text-white" />
+                    </div>
+                    <CardTitle className="text-lg">Live Demo Preview</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="bg-muted/50 rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm font-medium">Analysis Result</span>
+                      <Badge variant="destructive">FAKE</Badge>
+                    </div>
+                    <div className="text-xs text-muted-foreground mb-3">
+                      85% confidence • Processing time: 1.2s
+                    </div>
+                    <div className="bg-gradient-to-r from-red-500/20 to-orange-500/20 rounded p-2 text-xs">
+                      🔥 Heatmap: Red areas show AI attention regions
+                    </div>
+                  </div>
+                  <div className="text-xs text-muted-foreground">
+                    "Detected blending artifacts around facial boundaries with inconsistent lighting patterns..."
+                  </div>
+                </CardContent>
+              </Card>
+              
+              {/* Decorative elements */}
+              <div className="absolute -top-4 -right-4 w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full opacity-20"></div>
+              <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full opacity-20"></div>
+            </div>
           </div>
         </div>
       </section>

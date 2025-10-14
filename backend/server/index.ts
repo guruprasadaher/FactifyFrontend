@@ -11,7 +11,7 @@ import { sendOTP, verifyOTP, resendOTP, getOTPStatus } from "./routes/otp";
 import { testOTPFlow, testOTPVerification, testEmailConfig, sendTestEmail } from "./routes/otp-test";
 import { getUserActivity, logActivity, getActivityStats, deleteActivity } from "./routes/activity";
 import { createSampleActivities } from "./routes/activity-test";
-import { uploadImage, uploadVideo, uploadDocument, serveImage, serveVideo, serveDocument, getFileInformation, deleteFile, listFiles, getFilesFromDatabase } from "./routes/files";
+import { uploadImage, uploadVideo, uploadDocument, serveImage, serveVideo, serveDocument, serveHeatmap, getFileInformation, deleteFile, listFiles, getFilesFromDatabase } from "./routes/files";
 import { uploadToCloud, deleteFromCloud, getCloudStatus, listCloudFiles } from "./routes/cloudFiles";
 import { testCloudinary, testCloudinaryUpload } from "./routes/cloudinary-test";
 import { 
@@ -27,7 +27,7 @@ import {
   getUserBlogPosts, 
   getBlogStats 
 } from "./routes/blog";
-// import { analyzeImageForDeepfake, analyzeVideoForDeepfake, getDeepfakeStatus, analyzeExistingFile } from "./routes/deepfakeDetection";
+import { analyzeImageForDeepfake, analyzeVideoForDeepfake, getDeepfakeStatus, analyzeExistingFile, analyzeUrlForDeepfake } from "./routes/deepfakeDetection";
 
 export function createServer() {
   connectToMongo();
@@ -76,6 +76,7 @@ export function createServer() {
   app.get("/api/files/image/:filename", serveImage);
   app.get("/api/files/video/:filename", serveVideo);
   app.get("/api/files/document/:filename", serveDocument);
+  app.get("/api/files/heatmap/:filename", serveHeatmap);
   
   // File management routes
   app.get("/api/files/info/:type/:filename", getFileInformation);
@@ -101,10 +102,11 @@ export function createServer() {
   app.post("/api/test/cloudinary-upload", testCloudinaryUpload);
   
   // Deepfake Detection routes (temporarily disabled)
-  // app.post("/api/deepfake/analyze/image", analyzeImageForDeepfake);
-  // app.post("/api/deepfake/analyze/video", analyzeVideoForDeepfake);
-  // app.post("/api/deepfake/analyze/file/:fileId", analyzeExistingFile);
-  // app.get("/api/deepfake/status", getDeepfakeStatus);
+  app.post("/api/deepfake/analyze/image", analyzeImageForDeepfake);
+  app.post("/api/deepfake/analyze/video", analyzeVideoForDeepfake);
+  app.post("/api/deepfake/analyze/url", analyzeUrlForDeepfake);
+  app.post("/api/deepfake/analyze/file/:fileId", analyzeExistingFile);
+  app.get("/api/deepfake/status", getDeepfakeStatus);
   
   // Blog routes
   app.get("/api/blog", getBlogPosts);

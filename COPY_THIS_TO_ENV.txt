@@ -1,0 +1,28 @@
+# ========================================
+# COPY THESE LINES TO YOUR .env FILE
+# ========================================
+
+# Enable detection (REQUIRED)
+DEEPFAKE_DETECTION_ENABLED=true
+
+# Use mock provider for testing (change to 'mesonet' for real detection)
+DEEPFAKE_PROVIDER=local
+
+# Database
+MONGO_URL=mongodb://localhost:27017/factify
+
+# Server
+PORT=8080
+
+# Google OAuth (if you have it)
+# GOOGLE_CLIENT_ID=your_client_id_here
+# REACT_APP_GOOGLE_CLIENT_ID=your_client_id_here
+
+# ========================================
+# INSTRUCTIONS:
+# ========================================
+# 1. Copy the lines above to your .env file
+# 2. Save the file
+# 3. Restart server: npm run dev
+# 4. Test at http://localhost:8080/detection
+# ========================================

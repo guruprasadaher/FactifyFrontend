@@ -1,0 +1,42 @@
+============================================
+QUICK FIX - Enable Deepfake Detection
+============================================
+
+Your .env file is currently open. Add these lines:
+
+DEEPFAKE_DETECTION_ENABLED=true
+DEEPFAKE_PROVIDER=local
+
+Then save and restart the server.
+
+============================================
+STEPS:
+============================================
+
+1. In your .env file, add or update:
+   
+   DEEPFAKE_DETECTION_ENABLED=true
+   
+2. Save the file (Ctrl+S)
+
+3. Stop the server (Ctrl+C in terminal)
+
+4. Restart: npm run dev
+
+5. Try uploading your deepfake video again
+
+============================================
+
+This will use the "local" mock provider which gives 
+simulated results. It won't give accurate detection 
+but will make the feature work so you can test the UI.
+
+For REAL detection with MesoNet, you need to:
+- Install Python dependencies (pip install -r requirements.txt)
+- Clone MesoNet repo
+- Get weights file
+- Configure paths
+
+See ENABLE_DETECTION.md for full MesoNet setup.
+
+============================================

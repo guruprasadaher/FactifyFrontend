@@ -1,0 +1,37 @@
+# Flask Backend Requirements for MesoNet Deepfake Detection
+# Install with: pip install -r requirements.txt
+
+# Web Framework
+Flask>=2.3.0
+Flask-CORS>=4.0.0
+
+# Deep Learning Framework
+# Choose one based on your system:
+tensorflow>=2.13.0              # Standard TensorFlow (CPU + GPU if available)
+# tensorflow-cpu>=2.13.0        # CPU-only version (faster install, smaller size)
+# tensorflow-gpu>=2.13.0        # GPU version (deprecated, use standard tensorflow)
+
+# Computer Vision & Image Processing
+opencv-python>=4.8.0
+Pillow>=10.0.0
+numpy>=1.24.0
+
+# HTTP Client (for potential external API calls)
+requests>=2.31.0
+
+# File handling utilities
+Werkzeug>=2.3.0
+
+# Optional: Better logging and monitoring
+python-dotenv>=1.0.0           # For environment variable management
+
+# Development dependencies (optional)
+# pytest>=7.4.0                # For testing
+# black>=23.0.0                 # Code formatting
+# flake8>=6.0.0                 # Linting
+
+# System Requirements Notes:
+# - Python 3.8+ recommended
+# - For GPU support: CUDA 11.8+ and cuDNN 8.6+
+# - Minimum 4GB RAM, 8GB+ recommended for video processing
+# - OpenCV requires system libraries on Linux (apt-get install python3-opencv)

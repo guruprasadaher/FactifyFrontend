@@ -9,13 +9,18 @@ const uploadDirs = [
   'server/uploads/images',
   'server/uploads/videos', 
   'server/uploads/documents',
-  'server/uploads/temp'
+  'server/uploads/temp',
+  'server/uploads/heatmaps' // Add heatmaps directory
 ];
 
 uploadDirs.forEach(dir => {
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-    console.log(`📁 Created directory: ${dir}`);
+  try {
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+      console.log(`📁 Created directory: ${dir}`);
+    }
+  } catch (error) {
+    console.error(`❌ Failed to create directory ${dir}:`, error);
   }
 });
 
@@ -96,7 +101,7 @@ export const uploadConfigs = {
       fileSize: fileTypes.images.maxSize,
       files: 1
     }
-  }).single('image'),
+  }).single('file'), // Changed from 'image' to 'file'
 
   // Single video upload
   singleVideo: multer({
@@ -106,7 +111,7 @@ export const uploadConfigs = {
       fileSize: fileTypes.videos.maxSize,
       files: 1
     }
-  }).single('video'),
+  }).single('file'), // Changed from 'video' to 'file'
 
   // Single document upload
   singleDocument: multer({

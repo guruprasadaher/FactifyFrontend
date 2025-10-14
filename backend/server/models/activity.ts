@@ -2,7 +2,7 @@ import mongoose, { Document, Model } from "mongoose";
 
 interface IActivity extends Document {
   userId: mongoose.Types.ObjectId;
-  type: 'text_detection' | 'image_detection' | 'url_detection';
+  type: 'text_detection' | 'image_detection' | 'video_detection' | 'url_detection';
   content: string; // The original content that was analyzed
   result: {
     prediction: 'real' | 'fake';
@@ -16,6 +16,9 @@ interface IActivity extends Document {
     fileName?: string;
     url?: string;
     processingTime?: number;
+    deepfakeProvider?: string;
+    deepfakeDetails?: any;
+    sourceUrl?: string;
   };
   createdAt?: Date;
   updatedAt?: Date;
@@ -29,7 +32,7 @@ const activitySchema = new mongoose.Schema({
   },
   type: { 
     type: String, 
-    enum: ['text_detection', 'image_detection', 'url_detection'], 
+    enum: ['text_detection', 'image_detection', 'video_detection', 'url_detection'], 
     required: true 
   },
   content: { 
@@ -61,7 +64,10 @@ const activitySchema = new mongoose.Schema({
     fileSize: Number,
     fileName: String,
     url: String,
-    processingTime: Number
+    processingTime: Number,
+    deepfakeProvider: String,
+    deepfakeDetails: mongoose.Schema.Types.Mixed,
+    sourceUrl: String
   }
 }, {
   timestamps: true

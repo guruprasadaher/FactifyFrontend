@@ -1,0 +1,23 @@
+# Python dependencies for MesoNet deepfake detection
+# Install: pip install -r requirements.txt
+
+# Deep Learning Framework
+# For Python 3.12+: Use TensorFlow 2.16+
+# For Python 3.8-3.11: Use TensorFlow 2.13-2.15
+tensorflow>=2.13.0
+
+# Computer Vision
+opencv-python>=4.5.0
+numpy>=1.21.0
+
+# Image Processing
+Pillow>=9.0.0
+
+# Optional: GPU support (uncomment if you have NVIDIA GPU)
+# tensorflow-gpu>=2.13.0
+
+# Optional: For better performance on CPU
+# tensorflow-intel>=2.13.0  # Intel optimized (Windows/Linux)
+
+# Alternative: If TensorFlow installation fails, try:
+# pip install tensorflow-cpu  # CPU-only version (smaller, faster install)

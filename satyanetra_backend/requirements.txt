@@ -1,0 +1,47 @@
+# SatyaNetra Backend Requirements
+# Advanced Deepfake Detection System with Grad-CAM Explainability
+# Install with: pip install -r requirements.txt
+
+# Web Framework
+Flask>=2.3.0
+Flask-CORS>=4.0.0
+
+# Deep Learning & AI
+tensorflow>=2.13.0              # Core ML framework
+# tensorflow-gpu>=2.13.0        # GPU version (if available)
+keras>=2.13.0                   # High-level neural networks API
+
+# Computer Vision & Image Processing
+opencv-python>=4.8.0            # Video/image processing
+Pillow>=10.0.0                  # Image manipulation
+numpy>=1.24.0                   # Numerical computing
+matplotlib>=3.7.0               # Plotting and visualization
+
+# Video Processing
+moviepy>=1.0.3                  # Video editing and processing
+
+# File Handling & Utilities
+Werkzeug>=2.3.0                 # WSGI utilities
+python-dotenv>=1.0.0            # Environment variables
+uuid                            # Unique identifiers (built-in)
+
+# Optional: Enhanced Performance
+# scikit-image>=0.21.0          # Advanced image processing
+# imageio>=2.31.0               # Image I/O operations
+
+# Development & Testing (optional)
+# pytest>=7.4.0                 # Testing framework
+# black>=23.0.0                 # Code formatting
+# flake8>=6.0.0                 # Code linting
+
+# System Requirements Notes:
+# - Python 3.8+ required
+# - For GPU acceleration: CUDA 11.8+ and cuDNN 8.6+
+# - Minimum 8GB RAM recommended for video processing
+# - 2GB+ free disk space for model files and temporary storage
+# 
+# Installation Tips:
+# 1. Create virtual environment: python -m venv satyanetra_env
+# 2. Activate: source satyanetra_env/bin/activate (Linux/Mac) or satyanetra_env\Scripts\activate (Windows)
+# 3. Install: pip install -r requirements.txt
+# 4. For GPU support: pip install tensorflow[and-cuda]

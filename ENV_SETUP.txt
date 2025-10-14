@@ -1,0 +1,30 @@
+# Copy this to your .env file and adjust the paths
+
+# ========================================
+# REQUIRED FOR MESONET
+# ========================================
+DEEPFAKE_PROVIDER=mesonet
+DEEPFAKE_DETECTION_ENABLED=true
+MESONET_PYTHON=python
+MESONET_REPO_DIR=D:/Projects/MesoNet
+MESONET_WEIGHTS=D:/Projects/MesoNet/weights/Meso4.h5
+MESONET_FRAMES=16
+MESONET_THRESHOLD=0.5
+
+# ========================================
+# EXISTING CONFIGURATION (Keep these)
+# ========================================
+MONGO_URL=mongodb://localhost:27017/factify
+GOOGLE_CLIENT_ID=your_google_client_id_here
+REACT_APP_GOOGLE_CLIENT_ID=your_google_client_id_here
+PORT=8080
+PING_MESSAGE=ping pong
+
+# ========================================
+# INSTRUCTIONS
+# ========================================
+# 1. Adjust MESONET_REPO_DIR to where you cloned MesoNet
+# 2. Adjust MESONET_WEIGHTS to your weights file path
+# 3. Use forward slashes (/) even on Windows
+# 4. Use absolute paths, not relative
+# 5. Restart server after editing: npm run dev

@@ -1,0 +1,26 @@
+# ========================================
+# ADD THESE LINES TO YOUR .env FILE
+# ========================================
+
+DEEPFAKE_DETECTION_ENABLED=true
+DEEPFAKE_PROVIDER=mesonet
+MESONET_PYTHON=python
+MESONET_REPO_DIR=D:/MesoNet
+MESONET_WEIGHTS=D:/MesoNet/weights/Meso4_DF.h5
+MESONET_FRAMES=16
+MESONET_THRESHOLD=0.5
+
+# ========================================
+# INSTRUCTIONS:
+# ========================================
+# 1. Copy the lines above to your .env file
+# 2. Save the file (Ctrl+S)
+# 3. Stop the server (Ctrl+C)
+# 4. Restart: npm run dev
+# 5. Test at http://localhost:8080/detection
+# ========================================
+
+# KEEP YOUR EXISTING LINES TOO:
+# MONGO_URL=mongodb://localhost:27017/factify
+# PORT=8080
+# GOOGLE_CLIENT_ID=... (if you have it)
